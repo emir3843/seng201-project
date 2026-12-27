@@ -8,6 +8,8 @@ public class Main {
         runTask2();
         printSeparator();
         runTask3();
+        printSeparator();
+        runTask4();
     }
 
     // task 1 test senaryosu: 5 ogrenci ekle, 1 tane sil, 1 tane ara, listeyi yazdir
@@ -88,6 +90,54 @@ public class Main {
 
         System.out.println("\nRemaining stack (size=" + stack.size() + "):");
         stack.printStack();
+    }
+
+    // task 4 test senaryosu: 10 ogrenci, 5 istek, 2 drop ekle, 4 istegi isle,
+    // sistemi yazdir, sonra gpa'ya gore sirala
+    private static void runTask4() {
+        System.out.println("=== TASK 4: INTEGRATED UNIVERSITY REGISTRATION SYSTEM ===");
+        UniversitySystem system = new UniversitySystem();
+
+        // 10 ogrenci
+        system.addStudent(new Student(201, "Ahmet Yildiz", "Computer Engineering", 3.45, 72));
+        system.addStudent(new Student(202, "Selin Aydin", "Software Engineering", 3.92, 85));
+        system.addStudent(new Student(203, "Burak Celik", "Computer Engineering", 2.84, 48));
+        system.addStudent(new Student(204, "Merve Sahin", "Industrial Engineering", 3.60, 66));
+        system.addStudent(new Student(205, "Emre Koc", "Software Engineering", 2.55, 36));
+        system.addStudent(new Student(206, "Deniz Aksoy", "Electrical Engineering", 3.78, 80));
+        system.addStudent(new Student(207, "Ece Kurt", "Computer Engineering", 3.18, 57));
+        system.addStudent(new Student(208, "Kaan Ozdemir", "Software Engineering", 3.60, 69));
+        system.addStudent(new Student(209, "Irem Polat", "Industrial Engineering", 3.05, 51));
+        system.addStudent(new Student(210, "Mert Dogan", "Electrical Engineering", 3.33, 63));
+
+        // 5 kayit istegi
+        system.addRegistrationRequest(new RegistrationRequest(201, "SENG201", 3001L));
+        system.addRegistrationRequest(new RegistrationRequest(202, "SENG201", 3002L));
+        system.addRegistrationRequest(new RegistrationRequest(205, "MATH221", 3003L));
+        system.addRegistrationRequest(new RegistrationRequest(207, "SENG211", 3004L));
+        system.addRegistrationRequest(new RegistrationRequest(210, "PHYS201", 3005L));
+
+        // 2 ders birakma kaydi
+        system.addDropRecord(new DropRecord(203, "HIST101", 3101L));
+        system.addDropRecord(new DropRecord(209, "ECON102", 3102L));
+
+        // 4 istegi sirayla isle
+        System.out.println("Processing 4 registration requests (FIFO):");
+        for (int i = 0; i < 4; i++) {
+            system.processRegistrationRequest();
+        }
+
+        // son durumu yazdir
+        System.out.println("\nFinal System State:");
+        system.printSystemState();
+
+        // gpa'ya gore sirala (merge sort)
+        System.out.println();
+        system.sortAndPrintStudentsByGpa();
+
+        // ekstra: son birakilan dersi geri al
+        System.out.println("\nExtra - Undo last drop:");
+        system.undoLastDrop(3200L);
     }
 
     // task ciktilari birbirine karismasin diye araya cizgi koyuyorum
