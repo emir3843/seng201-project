@@ -6,6 +6,8 @@ public class Main {
         runTask1();
         printSeparator();
         runTask2();
+        printSeparator();
+        runTask3();
     }
 
     // task 1 test senaryosu: 5 ogrenci ekle, 1 tane sil, 1 tane ara, listeyi yazdir
@@ -60,6 +62,32 @@ public class Main {
 
         System.out.println("\nRemaining queue (size=" + queue.size() + "):");
         queue.printQueue();
+    }
+
+    // task 3 test senaryosu: 5 kayit push, 2 pop, kalan yigini yazdir
+    private static void runTask3() {
+        System.out.println("=== TASK 3: COURSE DROP STACK (LIFO) ===");
+        DropStack stack = new DropStack();
+
+        stack.push(new DropRecord(101, "HIST101", 2001L));
+        stack.push(new DropRecord(102, "PHYS102", 2002L));
+        stack.push(new DropRecord(103, "MATH221", 2003L));
+        stack.push(new DropRecord(104, "SENG211", 2004L));
+        stack.push(new DropRecord(105, "CENG204", 2005L));
+
+        System.out.println("Initial stack (size=" + stack.size() + "):");
+        stack.printStack();
+
+        System.out.println("\nPeek top record: " + stack.peek());
+
+        System.out.println("\nProcessing (pop) 2 records:");
+        for (int i = 1; i <= 2; i++) {
+            DropRecord popped = stack.pop();
+            System.out.println("  Popped #" + i + ": " + popped);
+        }
+
+        System.out.println("\nRemaining stack (size=" + stack.size() + "):");
+        stack.printStack();
     }
 
     // task ciktilari birbirine karismasin diye araya cizgi koyuyorum
