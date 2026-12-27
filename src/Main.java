@@ -4,6 +4,8 @@ public class Main {
 
     public static void main(String[] args) {
         runTask1();
+        printSeparator();
+        runTask2();
     }
 
     // task 1 test senaryosu: 5 ogrenci ekle, 1 tane sil, 1 tane ara, listeyi yazdir
@@ -30,5 +32,40 @@ public class Main {
 
         System.out.println("\nFinal list:");
         list.printList();
+    }
+
+    // task 2 test senaryosu: 8 istek ekle, 3 tanesini cikar, kalanlari yazdir
+    // zamanlari sabit verdim ki her calistirmada ayni cikti gelsin
+    private static void runTask2() {
+        System.out.println("=== TASK 2: COURSE REGISTRATION QUEUE (FIFO) ===");
+        RegistrationQueue queue = new RegistrationQueue();
+
+        queue.enqueue(new RegistrationRequest(101, "SENG201", 1001L));
+        queue.enqueue(new RegistrationRequest(102, "MATH221", 1002L));
+        queue.enqueue(new RegistrationRequest(103, "SENG211", 1003L));
+        queue.enqueue(new RegistrationRequest(104, "PHYS102", 1004L));
+        queue.enqueue(new RegistrationRequest(105, "SENG201", 1005L));
+        queue.enqueue(new RegistrationRequest(106, "CENG204", 1006L));
+        queue.enqueue(new RegistrationRequest(107, "SENG213", 1007L));
+        queue.enqueue(new RegistrationRequest(108, "HIST101", 1008L));
+
+        System.out.println("Initial queue (size=" + queue.size() + "):");
+        queue.printQueue();
+
+        System.out.println("\nProcessing (dequeue) 3 requests:");
+        for (int i = 1; i <= 3; i++) {
+            RegistrationRequest processed = queue.dequeue();
+            System.out.println("  Dequeued #" + i + ": " + processed);
+        }
+
+        System.out.println("\nRemaining queue (size=" + queue.size() + "):");
+        queue.printQueue();
+    }
+
+    // task ciktilari birbirine karismasin diye araya cizgi koyuyorum
+    private static void printSeparator() {
+        System.out.println();
+        System.out.println("============================================================");
+        System.out.println();
     }
 }
