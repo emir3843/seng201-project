@@ -1,0 +1,16 @@
+=== TASK 1: STUDENT LIST (SINGLY LINKED LIST) ===
+Initial list (5 students):
+  1. Student{id=101, name='Ayse Yilmaz', dept='Computer Engineering', gpa=3.65, credits=68}
+  2. Student{id=102, name='Mehmet Kaya', dept='Software Engineering', gpa=3.12, credits=54}
+  3. Student{id=103, name='Elif Demir', dept='Computer Engineering', gpa=3.88, credits=74}
+  4. Student{id=104, name='Can Ozturk', dept='Industrial Engineering', gpa=2.75, credits=42}
+  5. Student{id=105, name='Zeynep Arslan', dept='Software Engineering', gpa=3.40, credits=60}
+
+Remove student ID 103: SUCCESS
+Search student ID 105: Student{id=105, name='Zeynep Arslan', dept='Software Engineering', gpa=3.40, credits=60}
+
+Final list:
+  1. Student{id=101, name='Ayse Yilmaz', dept='Computer Engineering', gpa=3.65, credits=68}
+  2. Student{id=102, name='Mehmet Kaya', dept='Software Engineering', gpa=3.12, credits=54}
+  3. Student{id=104, name='Can Ozturk', dept='Industrial Engineering', gpa=2.75, credits=42}
+  4. Student{id=105, name='Zeynep Arslan', dept='Software Engineering', gpa=3.40, credits=60}

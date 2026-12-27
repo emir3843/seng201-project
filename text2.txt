@@ -1,0 +1,22 @@
+=== TASK 2: COURSE REGISTRATION QUEUE (FIFO) ===
+Initial queue (size=8):
+  1. RegistrationRequest{studentId=101, course='SENG201', requestTime=1001}
+  2. RegistrationRequest{studentId=102, course='MATH221', requestTime=1002}
+  3. RegistrationRequest{studentId=103, course='SENG211', requestTime=1003}
+  4. RegistrationRequest{studentId=104, course='PHYS102', requestTime=1004}
+  5. RegistrationRequest{studentId=105, course='SENG201', requestTime=1005}
+  6. RegistrationRequest{studentId=106, course='CENG204', requestTime=1006}
+  7. RegistrationRequest{studentId=107, course='SENG213', requestTime=1007}
+  8. RegistrationRequest{studentId=108, course='HIST101', requestTime=1008}
+
+Processing (dequeue) 3 requests:
+  Dequeued #1: RegistrationRequest{studentId=101, course='SENG201', requestTime=1001}
+  Dequeued #2: RegistrationRequest{studentId=102, course='MATH221', requestTime=1002}
+  Dequeued #3: RegistrationRequest{studentId=103, course='SENG211', requestTime=1003}
+
+Remaining queue (size=5):
+  1. RegistrationRequest{studentId=104, course='PHYS102', requestTime=1004}
+  2. RegistrationRequest{studentId=105, course='SENG201', requestTime=1005}
+  3. RegistrationRequest{studentId=106, course='CENG204', requestTime=1006}
+  4. RegistrationRequest{studentId=107, course='SENG213', requestTime=1007}
+  5. RegistrationRequest{studentId=108, course='HIST101', requestTime=1008}

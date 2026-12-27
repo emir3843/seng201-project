@@ -1,0 +1,39 @@
+=== TASK 4: INTEGRATED UNIVERSITY REGISTRATION SYSTEM ===
+Processing 4 registration requests (FIFO):
+  Processed: Ahmet Yildiz (ID: 201) registered for SENG201 [requestTime=3001]
+  Processed: Selin Aydin (ID: 202) registered for SENG201 [requestTime=3002]
+  Processed: Emre Koc (ID: 205) registered for MATH221 [requestTime=3003]
+  Processed: Ece Kurt (ID: 207) registered for SENG211 [requestTime=3004]
+
+Final System State:
+-- Registered Students (Linked List, count=10) --
+  1. Student{id=201, name='Ahmet Yildiz', dept='Computer Engineering', gpa=3.45, credits=72}
+  2. Student{id=202, name='Selin Aydin', dept='Software Engineering', gpa=3.92, credits=85}
+  3. Student{id=203, name='Burak Celik', dept='Computer Engineering', gpa=2.84, credits=48}
+  4. Student{id=204, name='Merve Sahin', dept='Industrial Engineering', gpa=3.60, credits=66}
+  5. Student{id=205, name='Emre Koc', dept='Software Engineering', gpa=2.55, credits=36}
+  6. Student{id=206, name='Deniz Aksoy', dept='Electrical Engineering', gpa=3.78, credits=80}
+  7. Student{id=207, name='Ece Kurt', dept='Computer Engineering', gpa=3.18, credits=57}
+  8. Student{id=208, name='Kaan Ozdemir', dept='Software Engineering', gpa=3.60, credits=69}
+  9. Student{id=209, name='Irem Polat', dept='Industrial Engineering', gpa=3.05, credits=51}
+  10. Student{id=210, name='Mert Dogan', dept='Electrical Engineering', gpa=3.33, credits=63}
+-- Pending Registration Queue (FIFO, count=1) --
+  1. RegistrationRequest{studentId=210, course='PHYS201', requestTime=3005}
+-- Course Drop History (LIFO Stack, count=2) --
+  1. DropRecord{studentId=209, course='ECON102', dropTime=3102} [TOP]
+  2. DropRecord{studentId=203, course='HIST101', dropTime=3101}
+
+-- Students Sorted by GPA (Descending, Merge Sort) --
+  1. Student{id=202, name='Selin Aydin', dept='Software Engineering', gpa=3.92, credits=85}
+  2. Student{id=206, name='Deniz Aksoy', dept='Electrical Engineering', gpa=3.78, credits=80}
+  3. Student{id=204, name='Merve Sahin', dept='Industrial Engineering', gpa=3.60, credits=66}
+  4. Student{id=208, name='Kaan Ozdemir', dept='Software Engineering', gpa=3.60, credits=69}
+  5. Student{id=201, name='Ahmet Yildiz', dept='Computer Engineering', gpa=3.45, credits=72}
+  6. Student{id=210, name='Mert Dogan', dept='Electrical Engineering', gpa=3.33, credits=63}
+  7. Student{id=207, name='Ece Kurt', dept='Computer Engineering', gpa=3.18, credits=57}
+  8. Student{id=209, name='Irem Polat', dept='Industrial Engineering', gpa=3.05, credits=51}
+  9. Student{id=203, name='Burak Celik', dept='Computer Engineering', gpa=2.84, credits=48}
+  10. Student{id=205, name='Emre Koc', dept='Software Engineering', gpa=2.55, credits=36}
+
+Extra - Undo last drop:
+  Undid drop and re-queued: RegistrationRequest{studentId=209, course='ECON102', requestTime=3200}

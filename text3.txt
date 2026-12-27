@@ -1,0 +1,18 @@
+=== TASK 3: COURSE DROP STACK (LIFO) ===
+Initial stack (size=5):
+  1. DropRecord{studentId=105, course='CENG204', dropTime=2005} [TOP]
+  2. DropRecord{studentId=104, course='SENG211', dropTime=2004}
+  3. DropRecord{studentId=103, course='MATH221', dropTime=2003}
+  4. DropRecord{studentId=102, course='PHYS102', dropTime=2002}
+  5. DropRecord{studentId=101, course='HIST101', dropTime=2001}
+
+Peek top record: DropRecord{studentId=105, course='CENG204', dropTime=2005}
+
+Processing (pop) 2 records:
+  Popped #1: DropRecord{studentId=105, course='CENG204', dropTime=2005}
+  Popped #2: DropRecord{studentId=104, course='SENG211', dropTime=2004}
+
+Remaining stack (size=3):
+  1. DropRecord{studentId=103, course='MATH221', dropTime=2003} [TOP]
+  2. DropRecord{studentId=102, course='PHYS102', dropTime=2002}
+  3. DropRecord{studentId=101, course='HIST101', dropTime=2001}
